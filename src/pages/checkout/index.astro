@@ -1,0 +1,25 @@
+---
+import Counter from '../../components/Counter.svelte';
+import ShowCustomer from '../../components/ShowCustomer.svelte';
+import Layout from '../../layouts/Layout.astro';
+
+const length = 5;
+const customerEmail = '$%= customer.email %$';
+const customerTeam = ['$%= customer.team %$'];
+---
+
+<Layout>
+	<div>
+		<div>
+			<h2>Html Templating test:</h2>
+			Customer: $%= customer.email %$
+			<br />
+			Team: $%= customer.team %$
+		</div>
+		<div>
+			<h2>Svelte Component test:</h2>
+			Customer Email: <ShowCustomer client:only />
+		</div>
+	</div>
+	Counter value: <Counter client:only />
+</Layout>
